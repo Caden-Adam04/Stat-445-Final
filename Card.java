@@ -1,8 +1,7 @@
 /**
  * Ayden and Cam
- * 3/24/26
  * 
- * Card class for playing cards.
+ * Card class for blackjack
  */
 
  public class Card {
