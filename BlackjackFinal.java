@@ -5,6 +5,10 @@
 * 5/8/2026
 * Blackjack
 */
+
+// Might have to add Deck class
+
+
 import java.util.Random;
 import java.util.Scanner;
 
@@ -40,7 +44,7 @@ public class BlackjackFinal {
         for(int i = 0; i < hand.length; i++) {
             temp[i] = hand[i];
         }
-        
+    }    
     public static int calculateHandValue(Card [] hand) {
       int handValue = 0;
       int numAces = 0; 
