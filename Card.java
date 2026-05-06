@@ -1,0 +1,59 @@
+/**
+ * Samantha Foley
+ * 3/24/26
+ * 
+ * Card class for playing cards.
+ */
+
+ public class Card {
+    private int suit;
+    private int rank;
+
+    public Card(int suit, int rank) {
+        this.suit = suit;
+        this.rank = rank;
+    }
+
+    public String toString() {
+        final char [] suitSymbols = {'S', 'H', 'D', 'C'};
+        final char [] faceCards = {'J', 'Q', 'K', 'A'};
+        
+        if(rank > 10) {
+            return String.format("%c%c", faceCards[this.rank - 11], suitSymbols[this.suit]);
+        }
+        else {
+            return String.format("%d%c", this.rank, suitSymbols[this.suit]);
+        }
+    }
+
+    public int getRank() {
+        return this.rank;
+    }
+
+    public int getSuit() {
+        return this.suit;
+    }
+
+    /**
+     * Sets the suit to the new suit. If invalid, suit is not changed.
+     * 
+     * @param newSuit is the new suit. needs to be a value between 0 and 3 inclusively.
+     */
+    public void setSuit(int newSuit) {
+        if(newSuit < 0 || newSuit > 3) {
+            return;
+        }
+        else {
+            this.suit = newSuit;
+        }
+    }
+
+    public boolean matches(Card c) {
+        if(this.rank == c.rank || this.suit == c.suit) {
+            return true;
+        }
+        else {
+            return false;
+        }
+    }   
+ }
