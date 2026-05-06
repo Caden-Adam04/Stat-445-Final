@@ -16,10 +16,13 @@ public class BlackjackFinal {
 
         String[] cards = {
             "2", "3", "4", "5", "6", "7", "8", "9", "10",
-            "J", "Q", "K", "A"
-        };
+            "J", "Q", "K", "A"};
 
         int playerTotal = 0;
         int dealerTotal = 0;
+        
+        Card [] hand = new Card[2]; 
+        hand[0] = new Card();  
+        hand[1] = new Card();
 
       
