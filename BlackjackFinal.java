@@ -57,14 +57,15 @@ public class BlackjackFinal {
       while(numAces > 0 && handValue > 21) {
             handValue -= 10;
             numAces --;
-        }
+       }
         return handValue;
     }
     
     public static void printHand(Card [] hand) {
-        // print the hand
         for(int i = 0; i < hand.length; i++) {
             System.out.printf("%s ", hand[i]);
         }
     }
+    
+    
 }
