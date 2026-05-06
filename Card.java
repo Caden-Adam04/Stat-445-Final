@@ -1,5 +1,5 @@
 /**
- * Samantha Foley
+ * Ayden and Cam
  * 3/24/26
  * 
  * Card class for playing cards.
