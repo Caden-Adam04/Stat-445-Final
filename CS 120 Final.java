@@ -16,7 +16,7 @@ public class BlackjackFinal {
 
         String[] cards = {
             "2", "3", "4", "5", "6", "7", "8", "9", "10",
-            "J", "Q", "K", "A"};
+            "J", "Q", "K", "A"}; 
 
         int playerTotal = 0;
         int dealerTotal = 0;
@@ -26,3 +26,45 @@ public class BlackjackFinal {
         hand[1] = new Card();
 
       
+    }
+    
+    public static boolean askHitOrStay() {
+        Scanner in = new Scanner(System.in);
+        System.out.print("Do you want to hit (1) or stay (2)?  ");
+        int hitOrStay = in.nextInt();
+        while(hitOrStay < 1 || hitOrStay > 2) {
+            System.out.print("Do you want to hit (1) or stay (2)?  ");
+            hitOrStay = in.nextInt();
+        }
+        return hitOrStay == 1;
+    }
+    
+    public static Card [] addCard(Card [] hand) {
+        Card [] temp = new Card[hand.length + 1];
+        for(int i = 0; i < hand.length; i++) {
+            temp[i] = hand[i];
+        }
+        
+    public static int calculateHandValue(Card [] hand) {
+      int handValue = 0;
+      int numAces = 0; 
+      for(int i = 0; i < hand.length; i++) {
+          handValue += hand[i].getValue(false);
+          if(hand[i].getRank() == 14) {
+              numAces++;
+          }
+      }
+      while(numAces > 0 && handValue > 21) {
+            handValue -= 10;
+            numAces --;
+        }
+        return handValue;
+    }
+    
+    public static void printHand(Card [] hand) {
+        // print the hand
+        for(int i = 0; i < hand.length; i++) {
+            System.out.printf("%s ", hand[i]);
+        }
+    }
+}
