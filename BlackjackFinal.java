@@ -17,6 +17,8 @@ public class BlackjackFinal {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
         
+        // Welcome message and entering starting money
+        
         System.out.println("Welcome to the Blackjack Table!");
         System.out.print("How much money do you want to bring to the table? ");
         int money = in.nextInt();
@@ -25,7 +27,8 @@ public class BlackjackFinal {
             System.out.print("Starting balance must be at least 1. Enter starting balance again: ");
             money = in.nextInt();
         }
-
+        
+        // Loop for game
         while (money>0) {
             System.out.printf("You currently have $%d\n", money);
 
@@ -49,6 +52,7 @@ public class BlackjackFinal {
             dealerHand[0] = deck.draw();
             dealerHand[1] = deck.draw();
 
+            // Starting messages for each hand
             System.out.print("\nYour hand: ");
             printHand(playerHand);
             System.out.printf("\nTotal: %d\n", calculateHandValue(playerHand));
@@ -136,7 +140,7 @@ public class BlackjackFinal {
 
 
 
-        
+        // Initializing player and dealer total and hand
         int playerTotal = 0;
         int dealerTotal = 0;
         
@@ -146,6 +150,7 @@ public class BlackjackFinal {
       
     }
     
+    // Method asking player if they want to hit or stay
     public static boolean askHitOrStay() {
         Scanner in = new Scanner(System.in);
         System.out.print("\nDo you want to hit (1) or stay (2)?  ");
@@ -157,6 +162,7 @@ public class BlackjackFinal {
         return hitOrStay == 1;
     }
     
+    // Method for drawing a card from Deck
     public static Card[] addCard(Card[] hand, Deck deck) {
         Card [] temp = new Card[hand.length + 1];
         for(int i = 0; i < hand.length; i++) {
@@ -165,6 +171,8 @@ public class BlackjackFinal {
         temp[temp.length - 1] = deck.draw();
         return temp;
     }    
+    
+    // Method for calculating hand value of player and dealer
     public static int calculateHandValue(Card[] hand) {
       int total = 0;
       int aces = 0;
@@ -183,6 +191,7 @@ public class BlackjackFinal {
         return total;
     }
     
+    // Method for printing player and dealer hand
     public static void printHand(Card[] hand) {
         for(int i = 0; i < hand.length; i++) {
             System.out.printf("%s ", hand[i]);
