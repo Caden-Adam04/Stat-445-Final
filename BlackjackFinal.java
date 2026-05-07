@@ -27,10 +27,10 @@ public class BlackjackFinal {
         }
 
         while (money>0) {
-            System.out.printf("\n You currently have $%d", money);
+            System.out.printf("You currently have $%d\n", money);
 
             // Validating Bet
-            System.out.println("How much do you want to bet?");
+            System.out.println("How much do you want to bet? ");
             int bet = in.nextInt();
             while (bet < 1 || bet > money) {
                 System.out.printf("Best must be between 1 and %d. Enter bet again", money);
@@ -51,9 +51,9 @@ public class BlackjackFinal {
 
             System.out.print("\nYour hand: ");
             printHand(playerHand);
-            System.out.printf("Total: %d", calculateHandValue(playerHand));
+            System.out.printf("\nTotal: %d\n", calculateHandValue(playerHand));
 
-            System.out.printf("Dealer shows: ", dealerHand[0]);
+            System.out.println("Dealer shows: " +  dealerHand[0]);
 
             // Player Turn
             boolean playerBust = false;
@@ -75,20 +75,20 @@ public class BlackjackFinal {
             //Dealer Turn
             boolean dealerBust = false;
             if (!playerBust) {
-                System.out.print("\n Dealer's Hand: ");
+                System.out.print("\nDealer's Hand: ");
                 printHand(dealerHand);
-                System.out.printf("Total: %d", calculateHandValue(dealerHand));
+                System.out.printf("Total: %d\n", calculateHandValue(dealerHand));
 
                 while (calculateHandValue(dealerHand) < 17) {
                     dealerHand = addCard(dealerHand, deck);
                     System.out.print("Dealer Hits: ");
                     printHand(dealerHand);
-                    System.out.printf("Total: %d", calculateHandValue(dealerHand));
+                    System.out.printf("\nTotal: %d", calculateHandValue(dealerHand));
                 }
 
                 if (calculateHandValue(dealerHand) > 21) {
-                    System.out.println("Dealer Busts!");
-                    System.out.println("You win!!!!!!");
+                    System.out.println("\nDealer Busts!");
+                    System.out.println("\nYou win!!!!!!");
                     dealerBust = true;
                 }
             }
@@ -98,26 +98,26 @@ public class BlackjackFinal {
             int dealerTotal = calculateHandValue(dealerHand);
 
             if (playerBust) {
-                System.out.printf("You lose $%d ", bet);
+                System.out.printf("\nYou lose $%d ", bet);
                 money -= bet;      
             }
             else if (dealerBust) {
-                System.out.printf("You win $%d", bet);
+                System.out.printf("\nYou win $%d ", bet);
                 money += bet;   
             }
             else if (playerTotal > dealerTotal) {
-                System.out.printf("You win $%d", bet);
+                System.out.printf("\nYou win $%d ", bet);
                 money += bet;
             }
             else if (playerTotal < dealerTotal) {
-                System.out.printf("You lose $%d ", bet);
+                System.out.printf("\nYou lose $%d ", bet);
                 money -= bet;   
             }
             else {
-                System.out.println("Push, no money won or lost");
+                System.out.println("\nPush, no money won or lost");
             }
             if (money <= 0) {
-                System.out.println("You ran out of money....");
+                System.out.println("\nYou ran out of money....");
                 break;
             }
 
@@ -152,10 +152,10 @@ public class BlackjackFinal {
     
     public static boolean askHitOrStay() {
         Scanner in = new Scanner(System.in);
-        System.out.print("Do you want to hit (1) or stay (2)?  ");
+        System.out.print("\nDo you want to hit (1) or stay (2)?  ");
         int hitOrStay = in.nextInt();
         while(hitOrStay < 1 || hitOrStay > 2) {
-            System.out.print("Do you want to hit (1) or stay (2)?  ");
+            System.out.print("\nDo you want to hit (1) or stay (2)?  ");
             hitOrStay = in.nextInt();
         }
         return hitOrStay == 1;
