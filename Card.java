@@ -33,6 +33,19 @@
         return this.suit;
     }
 
+
+     public int getValue() {
+         if(rank >= 11 && rank <= 13) {
+             return 10;
+         }
+         else if(rank == 14) {
+            return 11;
+         }
+         else {
+            return rank;
+         }
+     }
+
     /**
      * Sets the suit to the new suit. If invalid, suit is not changed.
      * 
