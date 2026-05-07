@@ -134,6 +134,8 @@ public class BlackjackFinal {
             }
 
             if (again == 2) {
+                System.out.println("Thank you for playing Blackjack!\n");
+                System.out.printf("You are leaving the table with: $%d", money);
                 break;
             }
         }
