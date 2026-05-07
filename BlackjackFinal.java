@@ -16,7 +16,12 @@ public class BlackjackFinal {
 
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
-        Random rand = new Random();
+        
+        System.out.println("Welcome to the Blackjack Table!");
+        System.out.print("How much money are you brining to the table? ");
+        int money = in.nextInt();
+        
+        
 
         int playerTotal = 0;
         int dealerTotal = 0;
