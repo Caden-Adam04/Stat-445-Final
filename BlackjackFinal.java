@@ -174,7 +174,8 @@ public class BlackjackFinal {
       int aces = 0;
 
       for(int i = 0; i < hand.length; i++) {
-          handValue += hand[i].getValue();
+          int value = hand[i].getValue();
+          total += value;
           if(hand[i].getRank() == 14) {
               aces++;
           }
