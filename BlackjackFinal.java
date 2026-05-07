@@ -102,11 +102,11 @@ public class BlackjackFinal {
                 money -= bet;      
             }
             else if (dealerBust) {
-                System.out.println("You win $%d", bet);
+                System.out.printf("You win $%d", bet);
                 money += bet;   
             }
             else if (playerTotal > dealerTotal) {
-                System.out.println("You win $%d", bet);
+                System.out.printf("You win $%d", bet);
                 money += bet;
             }
             else if (playerTotal < dealerTotal) {
@@ -132,7 +132,7 @@ public class BlackjackFinal {
             if (again == 2) {
                 break;
             }
-            
+
             System.out.println("Thanks for playing!");
 
 
@@ -145,8 +145,7 @@ public class BlackjackFinal {
         int dealerTotal = 0;
         
         Card [] hand = new Card[2]; 
-        hand[0] = new Card();  
-        hand[1] = new Card();
+        
 
       
     }
@@ -162,29 +161,32 @@ public class BlackjackFinal {
         return hitOrStay == 1;
     }
     
-    public static Card [] addCard(Card [] hand) {
+    public static Card[] addCard(Card[] hand, Deck deck) {
         Card [] temp = new Card[hand.length + 1];
         for(int i = 0; i < hand.length; i++) {
             temp[i] = hand[i];
         }
+        temp[temp.length - 1] = deck.draw();
+        return temp;
     }    
-    public static int calculateHandValue(Card [] hand) {
-      int handValue = 0;
-      int numAces = 0; 
+    public static int calculateHandValue(Card[] hand) {
+      int total = 0;
+      int aces = 0;
+
       for(int i = 0; i < hand.length; i++) {
-          handValue += hand[i].getValue(false);
+          handValue += hand[i].getValue();
           if(hand[i].getRank() == 14) {
-              numAces++;
+              aces++;
           }
       }
-      while(numAces > 0 && handValue > 21) {
-            handValue -= 10;
-            numAces --;
+      while(total > 21 && aces > 0) {
+            total -= 10;
+            aces --;
        }
-        return handValue;
+        return total;
     }
     
-    public static void printHand(Card [] hand) {
+    public static void printHand(Card[]] hand) {
         for(int i = 0; i < hand.length; i++) {
             System.out.printf("%s ", hand[i]);
         }
