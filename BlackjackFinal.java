@@ -15,7 +15,7 @@ import java.util.Scanner;
 public class BlackjackFinal {
 
     public static void main(String[] args) {
-        Scanner input = new Scanner(System.in);
+        Scanner in = new Scanner(System.in);
         
         System.out.println("Welcome to the Blackjack Table!");
         System.out.print("How much money do you want to bring to the table? ");
