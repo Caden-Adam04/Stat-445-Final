@@ -18,11 +18,15 @@ public class BlackjackFinal {
         Scanner input = new Scanner(System.in);
         
         System.out.println("Welcome to the Blackjack Table!");
-        System.out.print("How much money are you brining to the table? ");
+        System.out.print("How much money do you want to bring to the table? ");
         int money = in.nextInt();
+        // Validating starting money
+        while(money < 1) {
+            System.out.print("Starting balance must be at least 1. Enter starting balance again: ");
+            money = in.nextInt();
+        }
         
         
-
         int playerTotal = 0;
         int dealerTotal = 0;
         
