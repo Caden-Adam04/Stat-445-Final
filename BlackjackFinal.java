@@ -186,7 +186,7 @@ public class BlackjackFinal {
         return total;
     }
     
-    public static void printHand(Card[]] hand) {
+    public static void printHand(Card[] hand) {
         for(int i = 0; i < hand.length; i++) {
             System.out.printf("%s ", hand[i]);
         }
