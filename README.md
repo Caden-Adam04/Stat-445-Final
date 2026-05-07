@@ -147,10 +147,9 @@ New Skills Developed
        - Formatting output with printf()
        - Debugging logic errors by adding print statements
 -->
-     List anything you had to figure out on your own or that was beyond what was covered in class.
+     **List anything you had to figure out on your own or that was beyond what was covered in class.**
      Example:
        - Reading user input with the Scanner class
        - Generating random numbers with Math.random() and the Random class
        - Formatting output with printf()
        - Debugging logic errors by adding print statements
--->
