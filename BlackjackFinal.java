@@ -62,10 +62,10 @@ public class BlackjackFinal {
                 System.out.print("Your hand: ");
                 printHand(playerHand);
                 int total = calculateHandValue(playerHand);
-                System.out.printf("Total: %d", total);
+                System.out.printf("\nTotal: %d", total);
 
                 if (total > 21) {
-                    System.out.println("You Busted!");
+                    System.out.println("\nYou Busted!");
                     System.out.println("Dealer Wins!");
                     playerBust = true;
                     break;
@@ -75,7 +75,7 @@ public class BlackjackFinal {
             //Dealer Turn
             boolean dealerBust = false;
             if (!playerBust) {
-                System.out.print("\nDealer's Hand: ");
+                System.out.print("\nDealer's Hand: \n");
                 printHand(dealerHand);
                 System.out.printf("Total: %d\n", calculateHandValue(dealerHand));
 
@@ -98,19 +98,19 @@ public class BlackjackFinal {
             int dealerTotal = calculateHandValue(dealerHand);
 
             if (playerBust) {
-                System.out.printf("\nYou lose $%d ", bet);
+                System.out.printf("\nYou lose $%d \n", bet);
                 money -= bet;      
             }
             else if (dealerBust) {
-                System.out.printf("\nYou win $%d ", bet);
+                System.out.printf("\nYou win $%d \n", bet);
                 money += bet;   
             }
             else if (playerTotal > dealerTotal) {
-                System.out.printf("\nYou win $%d ", bet);
+                System.out.printf("\nYou win $%d \n", bet);
                 money += bet;
             }
             else if (playerTotal < dealerTotal) {
-                System.out.printf("\nYou lose $%d ", bet);
+                System.out.printf("\nYou lose $%d \n", bet);
                 money -= bet;   
             }
             else {
@@ -132,10 +132,6 @@ public class BlackjackFinal {
             if (again == 2) {
                 break;
             }
-
-            System.out.println("Thanks for playing!");
-
-
         }
 
 
