@@ -36,7 +36,7 @@ public class BlackjackFinal {
             System.out.println("How much do you want to bet? ");
             int bet = in.nextInt();
             while (bet < 1 || bet > money) {
-                System.out.printf("Best must be between 1 and %d. Enter bet again", money);
+                System.out.printf("Bet must be between 1 and %d. Enter bet again: ", money);
                 bet = in.nextInt();
             }
         
