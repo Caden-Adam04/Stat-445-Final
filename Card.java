@@ -46,11 +46,8 @@
          }
      }
 
-    /**
-     * Sets the suit to the new suit. If invalid, suit is not changed.
-     * 
-     * @param newSuit is the new suit. needs to be a value between 0 and 3 inclusively.
-     */
+     // Sets the new suit
+     
     public void setSuit(int newSuit) {
         if(newSuit < 0 || newSuit > 3) {
             return;

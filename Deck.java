@@ -21,10 +21,7 @@ public class Deck {
 
         for (int i = 0; i < suits.length; i++) {
             for (int j = 0; j < ranks.length; j++) {
-                //System.out.printf("%d %d\n",  i, j);
-
                 cards[index] = new Card(suits[i], ranks[j]);
-                //System.out.printf("gen card %d: %s\n", index, cards[index]);
                 index++;
             }
         }
@@ -41,16 +38,13 @@ public class Deck {
         }
     }
 
-    /** 
-     * Shuffle the deck of cards using the Fisher-Yates Shuffle
-     */
+
+     // Shuffle the deck of cards 
+
     public void shuffle() {
         Random rand = new Random();
         for (int i = cards.length - 1; i > 0; i--) {
-            // Pick a random index from 0 to i (inclusive)
             int randomIndexToSwap = rand.nextInt(i + 1);
-            
-            // Swap the element at i with the element at the random index
             Card temp = cards[i];
             cards[i] = cards[randomIndexToSwap];
             cards[randomIndexToSwap] = temp;
@@ -62,8 +56,6 @@ public class Deck {
             return null;
         }
         // return the top card (last one in the pile)
-        // and decrement the size
-        // easy way to not have to actually change the size of the deck
         Card retval = cards[size - 1];
         size--;
         return retval;
