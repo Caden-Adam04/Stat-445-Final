@@ -6,7 +6,6 @@
 * Blackjack
 */
 
-// Might have to add Deck class
 
 
 import java.util.Random;
